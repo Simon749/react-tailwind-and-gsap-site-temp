@@ -14,7 +14,7 @@ const FlavorSlider = () => {
   useGSAP(() => {
     const scrollAmount = sliderRef.current.scrollWidth - window.innerWidth;
 
-    if (!isTablet) {
+    if (window.innerWidth > 1024) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".flavor-section",
@@ -64,7 +64,8 @@ const FlavorSlider = () => {
   });
 
   return (
-    <div ref={sliderRef} className="slider-wrapper">
+    <div ref={sliderRef} className="slider-wrapper 
+    ">
       <div className="flavors">
         {flavorlists.map((flavor) => (
           <div
